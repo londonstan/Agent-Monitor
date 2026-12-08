@@ -1,11 +1,7 @@
 const crypto = require('node:crypto');
 const reply=(statusCode,body)=>({statusCode,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(body)});
-const safeEqual=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y)};
 exports.handler=async(event)=>{
  if(event.httpMethod!=='GET')return reply(405,{error:'Method not allowed'});
- const expected=process.env.DASHBOARD_ACCESS_KEY;
- if(!expected)return reply(503,{error:'Dashboard access key not configured'});
- if(!safeEqual(event.headers.authorization||event.headers.Authorization||'', 'Bearer '+expected))return reply(401,{error:'Unauthorized'});
  try{
  const email=process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
  const privateKey=(process.env.GOOGLE_PRIVATE_KEY||'').replace(/\\n/g,'\n');
