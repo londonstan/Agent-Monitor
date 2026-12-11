@@ -9,11 +9,8 @@ function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.len
 exports.handler=async(event)=>{
  const post=event.httpMethod==='POST';
  if(!post&&event.httpMethod!=='GET')return reply(405,{error:'Method not allowed'});
- if(post){
-   const secret=process.env.AGENT_MONITOR_WRITE_TOKEN;
-   if(!secret||secret.length<24)return reply(503,{error:'Secure acknowledgement token not configured'});
-   if(!equal(event.headers?.authorization||event.headers?.Authorization,'Bearer '+secret))return reply(401,{error:'Acknowledgement authentication required'});
- }
+ if(!require('./lib/session').authorized(event))return reply(401,{error:'Google sign-in required'});
+ if(post&&(event.headers?.origin||event.headers?.Origin)!=='https://fabulous-zabaione-d900e4.netlify.app')return reply(403,{error:'Invalid request origin'});
  try{
  const email=process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
  const privateKey=(process.env.GOOGLE_PRIVATE_KEY||'').replace(/\\n/g,'\n');
