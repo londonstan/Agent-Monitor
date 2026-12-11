@@ -1,0 +1,1 @@
+const s=require('./lib/session');exports.handler=event=>s.response(200,JSON.stringify({authenticated:s.authorized(event)}),{'Content-Type':'application/json'});
