@@ -1,13 +1,34 @@
 const crypto=require('node:crypto');
 const origin='https://fabulous-zabaione-d900e4.netlify.app';
-const redirect=origin+'/.netlify/functions/auth-callback';
-const cookie=(name,value,age)=>name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age;
-const read=(event,name)=>(event.headers?.cookie||event.headers?.Cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';
-const config=()=>{const id=process.env.GOOGLE_OAUTH_CLIENT_ID,secret=process.env.GOOGLE_OAUTH_CLIENT_SECRET,email=process.env.AGENT_MONITOR_ALLOWED_EMAIL;return id&&secret&&email?{id,secret,email:email.toLowerCase()}:null};
-const sign=(data,c)=>{const body=Buffer.from(JSON.stringify(data)).toString('base64url');return body+'.'+crypto.createHmac('sha256',c.secret).update('agent-monitor-session:'+body).digest('base64url')};
-function verify(event,name,c){try{const [body,sig,extra]=read(event,name).split('.');if(extra||!body||!sig)return null;const expected=crypto.createHmac('sha256',c.secret).update('agent-monitor-session:'+body).digest('base64url');if(sig.length!==expected.length||!crypto.timingSafeEqual(Buffer.from(sig),Buffer.from(expected)))return null;const d=JSON.parse(Buffer.from(body,'base64url'));return d.exp>Date.now()?d:null}catch{return null}}
-function authorized(event){const c=config();if(!c)return false;const d=verify(event,'am_session',c);return d?.kind==='session'&&d.email===c.email}
-const response=(statusCode,body,headers={})=>({statusCode,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8',...headers},body});
-async function login(event){const c=config();if(!c)return response(503,'Google sign-in not configured in Netlify');const state=crypto.randomBytes(32).toString('base64url'),verifier=crypto.randomBytes(48).toString('base64url');const params=new URLSearchParams({client_id:c.id,redirect_uri:redirect,response_type:'code',scope:'openid email',state,code_challenge:crypto.createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256',prompt:'select_account'});return response(302,'',{Location:'https://accounts.google.com/o/oauth2/v2/auth?'+params,'Set-Cookie':cookie('am_state',sign({kind:'state',state,verifier,exp:Date.now()+600000},c),600)})}
-async function callback(event){const c=config();if(!c)return response(503,'Google sign-in not configured');const s=verify(event,'am_state',c),q=event.queryStringParameters||{};if(!s||s.kind!=='state'||s.state!==q.state||!q.code)return response(400,'Sign-in expired or cancelled. Return to Agent Monitor and try again.');try{const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:c.id,client_secret:c.secret,redirect_uri:redirect,grant_type:'authorization_code',code:q.code,code_verifier:s.verifier})});if(!token.ok)return response(401,'Google token exchange failed');const {access_token}=await token.json();if(!access_token)return response(401,'Google token missing');const user=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+access_token}});if(!user.ok)return response(401,'Google account verification failed');const u=await user.json();if(u.email_verified!==true||String(u.email).toLowerCase()!==c.email)return response(403,'This Google account is not authorised for Agent Monitor');return {statusCode:302,headers:{Location:origin+'/','Cache-Control':'no-store'},multiValueHeaders:{'Set-Cookie':[cookie('am_state','',0),cookie('am_session',sign({kind:'session',email:c.email,exp:Date.now()+2592000000},c),2592000)]},body:''}}catch{return response(502,'Google sign-in failed; try again')}}
+const accessHash='2fb0f5b81dd5a07cb6a8daeb812c017ac552406e7d1cf5c899a62e1b145f7376';
+const lifetime=365*24*60*60;
+const key=()=>process.env.GOOGLE_PRIVATE_KEY||null;
+const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
+const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
+const mac=(body,k)=>crypto.createHmac('sha256',k).update('agent-monitor-private-link-v1:'+accessHash+':'+body).digest('base64url');
+const response=(statusCode,body,headers={})=>({statusCode,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8','Referrer-Policy':'no-referrer',...headers},body});
+function authorized(event){
+ try {
+  const k=key();if(!k)return false;
+  const value=(event.headers?.cookie||event.headers?.Cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('am_session='))?.slice(11)||'';
+  const [body,sig,extra]=value.split('.');
+  if(extra||!body||!sig||!equal(sig,mac(body,k)))return false;
+  const d=JSON.parse(Buffer.from(body,'base64url'));
+  return d.kind==='private-link'&&d.exp>Date.now();
+ }catch{return false}
+}
+async function login(event){
+ if(event.httpMethod==='POST'){
+  if((event.headers?.origin||event.headers?.Origin)!==origin)return response(403,'Invalid origin');
+  const k=key();if(!k)return response(503,'Sheets service account is not configured in Netlify');
+  let token;try{token=JSON.parse(event.body||'{}').token}catch{return response(400,'Invalid request')}
+  if(typeof token!=='string'||token.length>128||!equal(digest(token),accessHash))return response(403,'Invalid private access link');
+  const body=Buffer.from(JSON.stringify({kind:'private-link',exp:Date.now()+lifetime*1000})).toString('base64url');
+  return response(200,'OK',{'Set-Cookie':'am_session='+body+'.'+mac(body,k)+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+lifetime});
+ }
+ if(event.httpMethod!=='GET')return response(405,'Method not allowed');
+ if(authorized(event))return response(302,'',{Location:origin+'/'});
+ return response(200,`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Monitor</title></head><body><p id="message">Open your private Agent Monitor access link to activate this browser. No password is required.</p><script>const token=location.hash.slice(1);if(token){history.replaceState(null,'',location.pathname);document.getElementById('message').textContent='Activating this browser…';fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})}).then(async r=>{if(!r.ok)throw Error(await r.text());location.replace('/')}).catch(e=>{document.getElementById('message').textContent=e.message})}</script></body></html>`,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"});
+}
+async function callback(event){return login(event)}
 module.exports={authorized,login,callback,response};
