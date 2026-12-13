@@ -2,9 +2,28 @@ const crypto = require('node:crypto');
 const reply=(statusCode,body)=>({statusCode,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(body)});
 const inactive=s=>['paused','finished','unverified'].includes(String(s).trim().toLowerCase());
 const headers=['ID','Task short name','Task official name','Task URL','Task status','Last Investigated','Acknowledged Message IDs'];
+const museHeaders=['Last output','Last output at'];
+const isMuse=r=>typeof r[0]==='string'&&r[0].startsWith('Muse_')&&/\[Muse\]/i.test(String(r[2]||''));
 const split=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
 const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const snapshot=(r,p)=>hash([r[0],r[4],r[5]||'',p]);
+const snapshot=(r,p)=>isMuse(r)?hash([r[0],r[2],r[4],r[5]||'',r[6]||'',r[7]||'',r[8]||'']):hash([r[0],r[4],r[5]||'',p]);
+function museAcknowledgement(r,stamp){
+ const output=String(r[7]||'');
+ // Only explicit, machine-readable message ID lines are accepted.
+ const ids=output.split(/\r?\n/).flatMap(line=>{
+  const match=line.match(/^\s*(?:Acknowledged message IDs|Message IDs)\s*:\s*(.*?)\s*$/i);
+  if(!match)return [];
+  const list=match[1].split(/[,\s]+/).filter(Boolean);
+  return list.length&&list.every(id=>/^[A-Za-z0-9_-]{8,256}$/.test(id))?list:[];
+ });
+ const outputAt=String(r[8]||'').trim();
+ const additions=ids.length?ids:outputAt?[outputAt]:[];
+ const previous=String(r[6]||'');
+ const existing=new Set(split(previous));
+ const extra=[...new Set(additions)].filter(id=>!existing.has(id));
+ const acknowledged=previous+(extra.length?(previous?',':'')+extra.join(','):'');
+ return [String(r[4]||'').trim().toLowerCase()==='paused'?'Paused':'Grey',stamp,acknowledged];
+}
 function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length&&crypto.timingSafeEqual(x,y);}
 exports.handler=async(event)=>{
  const post=event.httpMethod==='POST';
@@ -25,18 +44,36 @@ exports.handler=async(event)=>{
  const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheet)+'/values/';
  const auth={Authorization:'Bearer '+access_token};
  async function read(range){const res=await fetch(base+encodeURIComponent(range),{headers:auth});if(!res.ok)throw Error('Sheets read failed ('+res.status+')');return (await res.json()).values||[];}
- const values=await read("'Task Status'!A:G");
+ const values=await read("'Task Status'!A:I");
  if(!headers.every((x,i)=>values[0]?.[i]===x))return reply(502,{error:'Unexpected sheet headers'});
  const specs=await read("'Task Specifications'!A1:B16");
  const rentalName=specs.find(r=>r[0]==='Task')?.[1];
  const pending=split(specs.find(r=>r[0]==='Pending message IDs')?.[1]);
- const pendingFor=r=>r[2]===rentalName?pending:[];
- if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r))}))});
+ const pendingFor=r=>!isMuse(r)&&r[2]===rentalName?pending:[];
+ if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||'')}:{} )}))});
  let input;try{input=JSON.parse(event.body||'{}')}catch{return reply(400,{error:'Invalid request'})}
  if(typeof input.id!=='string'||typeof input.snapshot!=='string')return reply(400,{error:'Missing task ID or snapshot'});
  const matches=values.map((r,i)=>({r,i})).filter(x=>x.i>0&&x.r[0]===input.id);
  if(matches.length!==1)return reply(409,{error:'Task row missing or duplicated'});
  const {r,i}=matches[0];
+ if(input.id.startsWith('Muse_')||/\[Muse\]/i.test(String(r[2]||''))){
+  if(!isMuse(r)||input.action!=='acknowledgeMuse')return reply(409,{error:'Muse identity or action mismatch'});
+  if(!museHeaders.every((x,j)=>values[0]?.[j+7]===x))return reply(502,{error:'Unexpected Muse output headers'});
+  if(snapshot(r,[])!==input.snapshot)return reply(409,{error:'Results changed; refresh before acknowledging'});
+  // Re-read the complete registry to detect reordered/duplicate rows and changed output.
+  const fresh=await read("'Task Status'!A:I");
+  const found=fresh.map((row,index)=>({row,index})).filter(x=>x.index>0&&x.row[0]===input.id);
+  if(![...headers,...museHeaders].every((x,j)=>fresh[0]?.[j]===x)||found.length!==1||!isMuse(found[0].row)||snapshot(found[0].row,[])!==input.snapshot)return reply(409,{error:'Muse row or output changed; refresh before acknowledging'});
+  const current=found[0].row, rowNumber=found[0].index+1;
+  const stamp=new Date().toISOString(), next=museAcknowledgement(current,stamp);
+  const range="'Task Status'!E"+rowNumber+":G"+rowNumber;
+  const write=await fetch(base+encodeURIComponent(range)+'?valueInputOption=RAW',{method:'PUT',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({values:[next]})});
+  if(!write.ok)return reply(502,{error:'Muse acknowledgement write failed ('+write.status+')'});
+  const check=(await read("'Task Status'!A"+rowNumber+":I"+rowNumber))[0]||[];
+  if(check[0]!==input.id||!isMuse(check)||next.some((v,j)=>String(check[j+4]||'')!==v)||String(check[7]||'')!==String(current[7]||'')||String(check[8]||'')!==String(current[8]||''))return reply(409,{error:'Muse acknowledgement readback mismatch; refresh'});
+  return reply(200,{status:next[0],lastInvestigated:stamp,snapshot:snapshot(check,[])});
+ }
+ if(input.action==='acknowledgeMuse')return reply(409,{error:'Not a Muse task'});
  if(inactive(r[4]))return reply(409,{error:'Inactive task cannot be acknowledged'});
  if(snapshot(r,pendingFor(r))!==input.snapshot)return reply(409,{error:'Results changed; refresh before acknowledging'});
  const stamp=new Date().toISOString(), acknowledged=[...new Set([...split(r[6]),...pendingFor(r)])].join(',');
