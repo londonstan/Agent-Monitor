@@ -40,7 +40,7 @@ const museColors={...colors,active:'#efb744',attention:'#efb744',orange:'#efb744
 const museDialog=document.getElementById('muse-output'),museAck=document.getElementById('muse-ack'),museFeedback=document.getElementById('muse-feedback');
 let allTasks=[],shownMuse=null,museSaving=false;
 function museStatusColor(s){return museColors[String(s||'').trim().toLowerCase()]||colors.unknown;}
-function uniqueMuse(id){const matches=allTasks.filter(t=>t.id===id);return matches.length===1&&isMuseTask(matches[0])?matches[0]:null;}
+function uniqueMuse(id){const matches=allTasks.filter(t=>t.id===id);return matches.length===1&&isMuseTask(matches[0])&&matches[0].idUnique!==false?matches[0]:null;}
 function openMuse(id){const t=uniqueMuse(id);if(!t)return false;shownMuse=t;document.getElementById('muse-title').textContent=t.name;const status=document.getElementById('muse-status');status.textContent=t.status;status.style.color=museStatusColor(t.status);document.getElementById('muse-time').textContent=t.lastOutputAt||'No output timestamp';document.getElementById('muse-report').textContent=t.lastOutput||'No output yet.';museFeedback.textContent='';museAck.disabled=museSaving;if(!museDialog.open)museDialog.showModal();return true;}
 document.getElementById('muse-close').onclick=()=>{if(!museSaving)museDialog.close();};
 museDialog.addEventListener('cancel',e=>{if(museSaving)e.preventDefault();});
