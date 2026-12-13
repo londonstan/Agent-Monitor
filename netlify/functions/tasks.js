@@ -18,6 +18,7 @@ function museAcknowledgement(r,stamp){
  });
  const outputAt=String(r[8]||'').trim();
  const additions=ids.length?ids:outputAt?[outputAt]:[];
+ if(!additions.length)return null;
  const previous=String(r[6]||'');
  const existing=new Set(split(previous));
  const extra=[...new Set(additions)].filter(id=>!existing.has(id));
@@ -50,7 +51,7 @@ exports.handler=async(event)=>{
  const rentalName=specs.find(r=>r[0]==='Task')?.[1];
  const pending=split(specs.find(r=>r[0]==='Pending message IDs')?.[1]);
  const pendingFor=r=>!isMuse(r)&&r[2]===rentalName?pending:[];
- if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||'')}:{} )}))});
+ if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
  let input;try{input=JSON.parse(event.body||'{}')}catch{return reply(400,{error:'Invalid request'})}
  if(typeof input.id!=='string'||typeof input.snapshot!=='string')return reply(400,{error:'Missing task ID or snapshot'});
  const matches=values.map((r,i)=>({r,i})).filter(x=>x.i>0&&x.r[0]===input.id);
@@ -66,6 +67,7 @@ exports.handler=async(event)=>{
   if(![...headers,...museHeaders].every((x,j)=>fresh[0]?.[j]===x)||found.length!==1||!isMuse(found[0].row)||snapshot(found[0].row,[])!==input.snapshot)return reply(409,{error:'Muse row or output changed; refresh before acknowledging'});
   const current=found[0].row, rowNumber=found[0].index+1;
   const stamp=new Date().toISOString(), next=museAcknowledgement(current,stamp);
+  if(!next)return reply(409,{error:'No output timestamp or explicit message IDs to acknowledge'});
   const range="'Task Status'!E"+rowNumber+":G"+rowNumber;
   const write=await fetch(base+encodeURIComponent(range)+'?valueInputOption=RAW',{method:'PUT',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({values:[next]})});
   if(!write.ok)return reply(502,{error:'Muse acknowledgement write failed ('+write.status+')'});
