@@ -113,10 +113,9 @@ ChatGPT and Muse: if your own task name or prompt still quotes an old number, St
    3. Every move is in the Change Log.
 8. **New column: Tier** (rule 53).
    1. Where: AT on New Jobs – Dark and AU on £60k–£80k, inside each tab's table.
-   2. Values: High, Standard or ?.
+   2. Values: High or Standard.
       - High: the top of the pay range is £500/day or more for a contract, or £80k or more for a permanent role.
-      - Standard: below that.
-      - ?: pay unknown.
+      - Standard: everything else. Pay unknown is always Standard.
    3. Written as plain values. Array formulas and filled formulas don't work inside these tables.
    4. Whoever sets or changes pay updates Tier.
 9. **Rule 54:** never use TickTick.
