@@ -87,6 +87,8 @@ Old tasks 13, 15, 19, 22, 23 and 24 were X for all three agents. They have been 
 
 **After the renumbering:** Claude's copies of tasks 15 (Dog Walking) and 16 (Dog Walking, retired) were removed at Stan's request. Their scheduled tasks are deleted, the task 16 spec row is removed, and their Task Status rows are marked X. The ChatGPT and Muse copies still exist.
 
+**Muse X removals (later on 19/12):** Muse copies of tasks 15 (Dog Walking), 16 (Dog Walking, retired), 18 (Finish Tracker Deployment) and 19 (Collect today's one-off task results) were removed at Stan's request after the Claude copies were marked X. Their scheduled tasks are deleted, their Task Specifications entries are removed, and their Task Status rows are marked X. ChatGPT copies were already X, so all three agents are now X for these tasks; comparison rows are retained pending full row removal.
+
 ChatGPT and Muse: if your own task name or prompt still quotes an old number, Stan will rename it in your app.
 
 #### CONTACTS 50 job tracker (`1ltzhcjHJyBqOq5t0T1N11wed-w8rH0v1LC-kj822Q80`)
