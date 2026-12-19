@@ -111,3 +111,8 @@ ChatGPT and Muse: if your own task name or prompt still quotes an old number, St
 7. **Gotchas:**
    1. Rejected applications has blank gaps, and `values.append` inserts rows mid-tab. Write new rows with an explicit range after the last used row.
    2. New Jobs – Dark has a filter. Never change it. A `copyPaste` into a hidden row silently does nothing.
+
+
+#### ChatGPT removal reconciliation (19 December, new numbering)
+
+Tasks 15 (Dog Walking), 16 (retired Dog Walking) and 18 (Finish Tracker Deployment) were disabled and renamed `[DELETED]` in ChatGPT because permanent deletion is not exposed by its automation API. Task 19 (Collect today's one-off task results) had no matching ChatGPT automation. All four ChatGPT Task Status entries are X and removals are logged on Agent Monitor Logic. Muse remains pending; retain comparison rows until all three are X.
