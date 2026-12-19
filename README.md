@@ -48,6 +48,45 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
    3. AM-26, structure-change README.
    4. AM-27, Claude is the reference agent.
 
+#### Task renumbering (later on 19/12)
+
+Tasks are now numbered by theme: London events first, then the job hunt, then rent, then other tasks, then 100. **Any task number in this log above this heading uses the OLD numbering.**
+
+The renumbering covers all three agents:
+
+1. Task Status columns B and C.
+2. Task Specifications column K and the state-block headers in A:H.
+3. Claude's scheduled task names, and the task name each Claude prompt looks up.
+
+IDs are unchanged, so any lookup by ID still works.
+
+| New | Old | Task |
+|---|---|---|
+| 1 | 1 | Daily London Event Scan |
+| 2 | 9 | Job Discovery & CV Production |
+| 3 | 14 | Vacancy Ownership Progress |
+| 4 | 11 | Direct job board scan (retired) |
+| 5 | 17 | Weekday job alert scan (retired) |
+| 6 | 18 | UK ITSM & Service Architecture Contracts (retired) |
+| 7 | 25 | Recruiter email follow-ups (retired) |
+| 8 | 2 | Rental Replies |
+| 9 | 4 | Rental Property Search |
+| 10 | 5 | Rental Replies NEW (retired) |
+| 11 | 7 | Rental Replies NEW NEW (retired) |
+| 12 | 10 | Rental Reply Watch (retired) |
+| 13 | 16 | London Rental Bargains (retired) |
+| 14 | 21 | Check weekend accommodation (retired) |
+| 15 | 3 | Dog Walking |
+| 16 | 6 | Dog Walking (retired) |
+| 17 | 8 | Dog Walking NEW (retired) |
+| 18 | 12 | Finish Tracker Deployment (deleted for Claude; still on Muse and ChatGPT) |
+| 19 | 20 | Collect today's one-off task results (deleted for Claude; still on Muse and ChatGPT) |
+| 100 | 26 | Job and property status nightly snapshot (Claude only) |
+
+Old tasks 13, 15, 19, 22, 23 and 24 were X for all three agents. They have been removed entirely from Task Status and Task Specifications.
+
+ChatGPT and Muse: if your own task name or prompt still quotes an old number, Stan will rename it in your app.
+
 #### CONTACTS 50 job tracker (`1ltzhcjHJyBqOq5t0T1N11wed-w8rH0v1LC-kj822Q80`)
 
 1. **PS Archive tab merged, then deleted.** Passing shot (PS) is a process, not a tab (Spreadsheet Logic rule 48). Its 51 rows went as follows:
