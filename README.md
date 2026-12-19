@@ -1,0 +1,71 @@
+# Agent Monitor
+
+A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Netlify serves it from this repository.
+
+- **Page:** `index.html`
+- **Data function:** `netlify/functions/tasks.js`, which reads the Task Status tab of the Agent Monitor Google Sheet (`1LRhPorCk_RhBVdWVDcECOD2g_uwmjKiOLMYp3UwLl8A`).
+- **Rules:** the Agent Monitor Logic tab of that sheet holds the full rules for agents. This README logs structural changes to Stan's files so that every agent can see what changed and when.
+
+## Rules every agent should know
+
+1. **AM-27, Claude is the reference agent.** Claude's version of each task, on the Task Specifications tab, is the definitive one.
+   1. Stan is making the Claude tasks sound first. Once he is satisfied with a task, he will ask ChatGPT and Muse to replicate it.
+   2. Until then, ChatGPT and Muse do not redesign tasks, change specifications or create new tasks.
+   3. The definitive set is still a work in progress.
+2. **AM-11, status X.** A task deleted for one agent keeps its Task Status row, marked X, until it is deleted for all three agents. Then all its rows go.
+3. **AM-24, removed-tasks register.** Every removed task is listed on the Agent Monitor Logic tab.
+4. **AM-25, reminders.** Reminders go in Stan's Gmail calendar (sdlewry@gmail.com), not in scheduled tasks.
+5. **AM-26, structure changes.** Log every change to the structure of Stan's files, both on the Agent Monitor Logic tab and in this README.
+
+## Change log
+
+### 2026-12-19
+
+#### Dashboard page (this repo)
+
+1. Deleted tasks show a plain "X" instead of a status dot.
+2. A task row is hidden once the task is deleted for all three agents.
+3. The column order is now Task, Claude, ChatGPT, Muse. Claude used to be the second column.
+
+#### Agent Monitor sheet
+
+1. **New status value X (AM-11).**
+2. **Claude tasks deleted:** 13 (Sentinel), 15 (Hiscox), 19 (Max at Experis), 22 (Craven Terrace), 23 (Tuesday recruiter replies) and 24 (Tical's reply).
+   1. Each was a calendar reminder, not a job for an agent. The reminders are now in the calendar.
+   2. Their Task Specifications entries are removed.
+   3. Their Task Status rows are marked X.
+3. **The same six tasks deleted for ChatGPT, as rows marked "[DELETED]".** Their Muse rows are marked X.
+4. **Claude tasks 2 (Rental Replies) and 4 (Rental Property Search) set to Paused.** Their scheduled tasks were already switched off.
+5. **New task 26, "[Claude] Job and property status nightly snapshot":**
+   1. Runs for Claude only, nightly at 23:45 Europe/London.
+   2. Task Status row 64 and Task Specifications row 64.
+   3. Scheduled task `trig_01TJorv6A6SQ3pw4obRkKRf5`, renamed to match.
+   4. Its prompt lives in the scheduled task, and the spec row is a copy. Change both together.
+6. **New rules on the Agent Monitor Logic tab:**
+   1. AM-24, removed-tasks register.
+   2. AM-25, reminders.
+   3. AM-26, structure-change README.
+   4. AM-27, Claude is the reference agent.
+
+#### CONTACTS 50 job tracker (`1ltzhcjHJyBqOq5t0T1N11wed-w8rH0v1LC-kj822Q80`)
+
+1. **PS Archive tab merged, then deleted.** Passing shot (PS) is a process, not a tab (Spreadsheet Logic rule 48). Its 51 rows went as follows:
+   1. 7 to New Jobs – Dark.
+   2. 1 to £60k–£80k.
+   3. 42 to Rejected applications (rows 221–262). PS'd jobs are marked "11:presumed dead".
+   4. 1 duplicate dropped (42 Hiscox).
+2. **Job-bearing tabs:** New Jobs – Dark, £60k–£80k and Rejected applications. Search all three before saying a job is or isn't tracked (rule 47).
+3. **Ageing:** a contract job (C = y or ?) is old after 2 days without a genuine reply. A permanent job (C = n) is old after 4 days (row 64; chase flag in row 162).
+4. **New Spreadsheet Logic rules:**
+   1. 49: no work on a job without a tracker row.
+   2. 50: the calendar and the tracker agree.
+   3. 51: reply within 1 working day.
+   4. 52: log every move between tabs in the Change Log.
+5. **Column C (contract or permanent):** y or n guesses filled in for 55 active jobs.
+6. **Jobs moved:**
+   1. 500 (Select Group) to £60k–£80k.
+   2. 174 (BT Group) to Rejected applications, row 263. It was rejected on 17/12.
+   3. Every move is in the Change Log.
+7. **Gotchas:**
+   1. Rejected applications has blank gaps, and `values.append` inserts rows mid-tab. Write new rows with an explicit range after the last used row.
+   2. New Jobs – Dark has a filter. Never change it. A `copyPaste` into a hidden row silently does nothing.
