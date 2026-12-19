@@ -92,6 +92,30 @@ Old tasks 13, 15, 19, 22, 23 and 24 were X for all three agents. They have been 
 
 ChatGPT and Muse: if your own task name or prompt still quotes an old number, Stan will rename it in your app.
 
+#### Job tasks redesign (later on 19/12)
+
+**The agreed job pipeline:**
+
+1. **T2 Collect:** finds new jobs and logs them.
+2. **T3 Prepare:** contacts, Tier, CV, cover letter, LinkedIn message, email draft and call pitch. Sends a ★★★★★ push for High jobs.
+3. **T4 Summarise:** a digest of Standard jobs at 12:30 and 19:00.
+4. **T5 Send:** sends only what Stan has approved.
+5. **T6 Chase:** follows up anything unanswered after 2 days for a contract or 4 days for a permanent role.
+6. **T7 Calls:** a 9am call list.
+
+There's a review screen for each High job and a summary page for Standard jobs. Both read straight from the tracker.
+
+**Built so far: T2 only.**
+
+1. **New name:** "2 [Claude] Job Collection" (Task Status row 31, Task Specifications row 39).
+2. **Scheduled tasks:** it runs as two tasks, at :07 and :37 past each hour, 07:07–18:37 on weekdays, with no weekend runs. 30-minute schedules are refused (the minimum is one hour), hence two tasks. Push notifications are on.
+3. **Lock:** the two tasks share a lock in the tracker's new "T2 Run Log" tab.
+4. **Old task:** the old "Job Discovery & CV Production" scheduled task is disabled and marked superseded. Its old specification can be recovered from the sheet's version history (19 Dec 2026, before 14:10), for reuse in T3.
+5. **Tracker:**
+   1. New columns Posted and First seen: AU and AV on New Jobs – Dark, AV and AW on £60k–£80k.
+   2. New tab "T2 Run Log".
+6. **ChatGPT and Muse:** their task 2 rows are unchanged until Stan asks them to replicate it (AM-27).
+
 #### CONTACTS 50 job tracker (`1ltzhcjHJyBqOq5t0T1N11wed-w8rH0v1LC-kj822Q80`)
 
 1. **PS Archive tab merged, then deleted.** Passing shot (PS) is a process, not a tab (Spreadsheet Logic rule 48). Its 51 rows went as follows:
@@ -119,7 +143,8 @@ ChatGPT and Muse: if your own task name or prompt still quotes an old number, St
    3. Written as plain values. Array formulas and filled formulas don't work inside these tables.
    4. Whoever sets or changes pay updates Tier.
 9. **Rule 54:** never use TickTick.
-10. **Gotchas:**
+10. **New columns** Posted and First seen (after Tier), and a new tab "T2 Run Log". Both are used by T2.
+11. **Gotchas:**
    1. Rejected applications has blank gaps, and `values.append` inserts rows mid-tab. Write new rows with an explicit range after the last used row.
    2. New Jobs – Dark has a filter. Never change it. A `copyPaste` into a hidden row silently does nothing.
 
