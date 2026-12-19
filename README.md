@@ -15,7 +15,8 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 2. **AM-11, status X.** A task deleted for one agent keeps its Task Status row, marked X, until it is deleted for all three agents. Then all its rows go.
 3. **AM-24, removed-tasks register.** Every removed task is listed on the Agent Monitor Logic tab.
 4. **AM-25, reminders.** Reminders go in Stan's Gmail calendar (sdlewry@gmail.com), not in scheduled tasks.
-5. **AM-26, structure changes.** Log every change to the structure of Stan's files, both on the Agent Monitor Logic tab and in this README.
+5. **AM-28, never use TickTick.** No agent reads, creates or updates TickTick tasks.
+6. **AM-26, structure changes.** Log every change to the structure of Stan's files, both on the Agent Monitor Logic tab and in this README.
 
 ## Change log
 
@@ -110,7 +111,16 @@ ChatGPT and Muse: if your own task name or prompt still quotes an old number, St
    1. 500 (Select Group) to £60k–£80k.
    2. 174 (BT Group) to Rejected applications, row 263. It was rejected on 17/12.
    3. Every move is in the Change Log.
-7. **Gotchas:**
+8. **New column: Tier** (rule 53).
+   1. Where: AT on New Jobs – Dark and AU on £60k–£80k, inside each tab's table.
+   2. Values: High, Standard or ?.
+      - High: the top of the pay range is £500/day or more for a contract, or £80k or more for a permanent role.
+      - Standard: below that.
+      - ?: pay unknown.
+   3. Written as plain values. Array formulas and filled formulas don't work inside these tables.
+   4. Whoever sets or changes pay updates Tier.
+9. **Rule 54:** never use TickTick.
+10. **Gotchas:**
    1. Rejected applications has blank gaps, and `values.append` inserts rows mid-tab. Write new rows with an explicit range after the last used row.
    2. New Jobs – Dark has a filter. Never change it. A `copyPaste` into a hidden row silently does nothing.
 
