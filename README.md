@@ -38,10 +38,11 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 4. **Claude tasks 2 (Rental Replies) and 4 (Rental Property Search) set to Paused.** Their scheduled tasks were already switched off.
 5. **New task 26, "[Claude] Job and property status nightly snapshot":**
    1. Runs for Claude only, nightly at 23:45 Europe/London.
-   2. Task Status row 64 and Task Specifications row 64.
+   2. Task Status row 64 and Task Specifications row 62.
    3. Scheduled task `trig_01TJorv6A6SQ3pw4obRkKRf5`, renamed to match.
    4. Its prompt lives in the scheduled task, and the spec row is a copy. Change both together.
-6. **New rules on the Agent Monitor Logic tab:**
+6. **Claude tasks 12 (Finish Tracker Deployment) and 20 (Collect today's one-off task results) deleted.** Both were one-offs that had already done their job. Their scheduled tasks are deleted, their Task Specifications entries are removed, and their Task Status rows are marked X. The ChatGPT and Muse copies still exist.
+7. **New rules on the Agent Monitor Logic tab:**
    1. AM-24, removed-tasks register.
    2. AM-25, reminders.
    3. AM-26, structure-change README.
