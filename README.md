@@ -33,6 +33,8 @@ Added at Stan's request, staggered hourly so a run starts every 15 minutes. Each
 
 What it does, on CONTACTS 50 ('New Jobs – Dark'), for jobs whose owner is not confirmed (column AS not Y), applied jobs first: finds Maybe 1 / Maybe 2 LinkedIn profiles (AQ), records dates already messaged (J, AY), drafts a ready-to-send note (AK) and logs to the Change Log. It sends nothing; Stan approves sends. Rows added to Task Status (rows 61 to 64), status Grey until first run.
 
+Later on 23/12: task 24 moved to the standard set-up. Its instructions now live in Task Specifications row 60 (ID `Claude_2ad0fbdb31ca4bd184057b72130b96d8`); each of the four scheduled tasks reads CG-01 to CG-03 first, writes its own chat link and status to its Task Status row (matched by trigger ID in column A), and now covers Maybe 1 to Maybe 4. CONTACTS 50 gained Maybe 3/4 columns (New Jobs – Dark AZ–BG; £60k–£80k BA–BH) and Status History rows 23–32 plus history columns BK–BT.
+
 ### 2026-12-19
 
 #### Dashboard page (this repo)
