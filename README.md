@@ -20,6 +20,19 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ## Change log
 
+### 2026-12-23
+
+#### New Claude task 24: LinkedIn maybe contacts sweep (4 instances)
+
+Added at Stan's request, staggered hourly so a run starts every 15 minutes. Each run needs Stan's computer and Chrome (LinkedIn signed in).
+
+1. 24.1 `trig_01KVfqXJczPKJhDdALQVA19A`, hourly :07.
+2. 24.2 `trig_014oQYergcZSRPcsxtE99JrQ`, hourly :22.
+3. 24.3 `trig_01EBgug7ko7nieDv3RHhnBkA`, hourly :37.
+4. 24.4 `trig_017AdVjxRHTbLjB1hTmGHRMa`, hourly :52.
+
+What it does, on CONTACTS 50 ('New Jobs – Dark'), for jobs whose owner is not confirmed (column AS not Y), applied jobs first: finds Maybe 1 / Maybe 2 LinkedIn profiles (AQ), records dates already messaged (J, AY), drafts a ready-to-send note (AK) and logs to the Change Log. It sends nothing; Stan approves sends. Rows added to Task Status (rows 61 to 64), status Grey until first run.
+
 ### 2026-12-19
 
 #### Dashboard page (this repo)
