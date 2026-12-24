@@ -20,6 +20,12 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ## Change log
 
+### 2026-12-24
+
+#### Purple circle while a task is running
+
+At Stan's request. A run writes `Running` to Task Status column E as it starts (rule CG-01) and its final status as it ends. The page draws `Running` purple. Clicking a purple circle opens the run's chat without changing its status.
+
 ### 2026-12-23
 
 #### New Claude task 24: LinkedIn maybe contacts sweep (4 instances)
