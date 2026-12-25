@@ -23,6 +23,10 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-25
 
+#### Claude generic rows renamed from CG-nn to Claude G-nn
+
+At Stan's request. Rows CG-01 to CG-05 on the Agent Monitor Logic tab are now Claude G-01 to Claude G-05: same numbers, same rules. References updated on that tab, in Task Specifications column L and in the six live Claude scheduled task prompts. Older log entries, and the prompts of paused or superseded tasks, may keep the old names: CG-nn means the Claude G- row with the same number.
+
 #### CG-01 now says to read every CG row; new row CG-05
 
 At Stan's request. CG-01 on the Agent Monitor Logic tab now starts "Read all lines that start with CG", so every Claude task that reads CG-01 picks up all CG rows, even if its own prompt names only some. New row CG-05 points to AM-29. Later rows on that tab moved down 1.
