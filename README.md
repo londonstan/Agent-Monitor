@@ -20,6 +20,15 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ## Change log
 
+### 2026-12-25
+
+#### Claude task 1 (Daily London Event Scan): scheduled task replaced
+
+1. **Old scheduled task:** `trig_01NMBQP4aMESTdtnCpc2vX8X`, disabled and renamed "[superseded 25/12] 1 [Claude] Daily London Event Scan". Kept for its run history.
+2. **New scheduled task:** `trig_019HbvKEQNhekgvRsJLt3x2b`, same name, schedule (hourly :21), model and prompt.
+3. **Reason:** GitHub repo not attached. The 08:22 London run got HTTP 403, "GitHub access to this repository is not enabled for this session".
+4. **Unchanged:** the Task Status row and Task Specifications row 36. Both are matched by ID `Claude_892fd1a7a7bd4cd08e0e0fd92cbc8de6`, not by trigger ID.
+
 ### 2026-12-24
 
 #### Purple circle while a task is running
