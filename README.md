@@ -17,10 +17,15 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 4. **AM-25, reminders.** Reminders go in Stan's Gmail calendar (sdlewry@gmail.com), not in scheduled tasks.
 5. **AM-28, never use TickTick.** No agent reads, creates or updates TickTick tasks.
 6. **AM-26, structure changes.** Log every change to the structure of Stan's files, both on the Agent Monitor Logic tab and in this README.
+7. **AM-29, reading does not need a prompt.** No agent stops to ask Stan before reading something a task needs. Rules on writing, sending, publishing and deleting are unchanged.
 
 ## Change log
 
 ### 2026-12-25
+
+#### New rule AM-29: reading does not need a prompt
+
+At Stan's request, for every task on the tracker. Added to the Agent Monitor Logic tab below AM-28; later rows on that tab moved down 1. It cannot switch off prompts that a platform itself shows: those depend on the app's or the task's own settings.
 
 #### Claude task 1 (Daily London Event Scan): scheduled task replaced
 
