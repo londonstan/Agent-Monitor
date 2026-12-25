@@ -23,6 +23,14 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-25
 
+#### Claude tasks: [RETIRED] label replaced by [PAUSED]; paused prompts use Claude G
+
+At Stan's request: Claude tasks labelled retired are paused, so they are now called paused.
+
+1. Tasks 4, 5, 6, 7, 10, 11, 12, 13, 14 and 17 renamed from [RETIRED] to [PAUSED] in the scheduled task name and prompt, Task Status column C and Task Specifications column K. These must match exactly.
+2. The prompts of all paused Claude tasks on Task Status (3 to 14, 17, 20, 21, 22, 23 and 24) now start with Claude G-01, which tells them to read every Claude G- row.
+3. They stay switched off. Superseded copies, deleted tasks marked X, and ChatGPT and Muse names are unchanged.
+
 #### Claude generic rows renamed from CG-nn to Claude G-nn
 
 At Stan's request. Rows CG-01 to CG-05 on the Agent Monitor Logic tab are now Claude G-01 to Claude G-05: same numbers, same rules. References updated on that tab, in Task Specifications column L and in the six live Claude scheduled task prompts. Older log entries, and the prompts of paused or superseded tasks, may keep the old names: CG-nn means the Claude G- row with the same number.
