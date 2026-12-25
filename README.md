@@ -23,6 +23,10 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-25
 
+#### CG-01 now says to read every CG row; new row CG-05
+
+At Stan's request. CG-01 on the Agent Monitor Logic tab now starts "Read all lines that start with CG", so every Claude task that reads CG-01 picks up all CG rows, even if its own prompt names only some. New row CG-05 points to AM-29. Later rows on that tab moved down 1.
+
 #### New rule AM-29: reading does not need a prompt
 
 At Stan's request, for every task on the tracker. Added to the Agent Monitor Logic tab below AM-28; later rows on that tab moved down 1. It cannot switch off prompts that a platform itself shows: those depend on the app's or the task's own settings.
