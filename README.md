@@ -21,6 +21,18 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ## Change log
 
+### 2026-12-26
+
+#### Light grey and dark grey explained; opening a Muse report marks it as read
+
+At Stan's request.
+
+1. **Light grey, `Grey`:** Stan has opened the latest result. The task is still active. Only the dashboard writes it.
+2. **Dark grey, `Paused`:** the task is switched off.
+3. **Rules changed:** AM-11 and its Grey and Paused rows on the Agent Monitor Logic tab. They used to say both words meant paused.
+4. **Muse:** opening a report now marks it as read, with no need to press Acknowledge. Running and paused tasks keep their status.
+5. **Refresh:** the dashboard reloads its colours when Stan returns to its tab.
+
 ### 2026-12-25
 
 #### Claude tasks: [RETIRED] label replaced by [PAUSED]; paused prompts use Claude G
