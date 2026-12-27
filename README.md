@@ -23,14 +23,16 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-27
 
-#### One readable report per run; the layout is the rule for every new task
+#### New common rule AM-31: report layout for every task on every platform
 
 At Stan's request: diamonds were scattered through single runs, because each task was told to put them around every message it posted.
 
+- **AM-31 (Agent Monitor Logic tab)** is the only place the layout is defined. It applies to Claude, ChatGPT and Muse tasks, existing and new.
 - **Layout, in this order:** a row of diamonds; the run's date and time and the task's name; a summary with stats, including successes; what matters, most important first; reference details; a row of diamonds. Those are the only two rows of diamonds in a run.
-- **Claude tasks, existing and new:** Claude G-03 on the Agent Monitor Logic tab now sets this layout and overrides older diamond wording in prompts and Task Specifications. A run posts one message, its report. The timestamped log goes in the chat's tool steps, not in messages. Claude G-02 was reworded to match.
-- **New tasks on any agent:** AM-09 now says every newly scheduled task uses this layout.
-- **Not changed:** existing ChatGPT and Muse tasks, and reports already posted.
+- **Muse:** the same layout, written as plain text in Task Status column H, which the page shows in the pop-up.
+- **How tasks find it:** AM-11, which task instructions point to, now sends them to AM-30 and AM-31. AM-09 says new tasks must be told to read all three.
+- **Claude only:** Claude G-03 now says a run posts one message, its report, and keeps the timestamped log in the chat's tool steps. Claude G-02 was reworded to match.
+- **Not changed:** Task Specifications and task prompts, which still hold the old diamond wording (AM-31 overrides it), and reports already posted.
 
 #### Follow-up recommendations is now Next task suggestions
 
