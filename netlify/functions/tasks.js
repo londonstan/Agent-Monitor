@@ -44,17 +44,18 @@ exports.handler=async(event)=>{
  const {access_token}=await token.json();
  const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheet)+'/values/';
  const auth={Authorization:'Bearer '+access_token};
- async function read(range){const res=await fetch(base+encodeURIComponent(range),{headers:auth});if(!res.ok)throw Error('Sheets read failed ('+res.status+')');return (await res.json()).values||[];}
+ async function read(range,query=''){const res=await fetch(base+encodeURIComponent(range)+query,{headers:auth});if(!res.ok)throw Error('Sheets read failed ('+res.status+')');return (await res.json()).values||[];}
  const values=await read("'Task Status'!A:J");
  if(!headers.every((x,i)=>values[0]?.[i]===x))return reply(502,{error:'Unexpected sheet headers'});
  const specs=await read("'Task Specifications'!A1:B16");
  const rentalName=specs.find(r=>r[0]==='Task')?.[1];
  const pending=split(specs.find(r=>r[0]==='Pending message IDs')?.[1]);
  const pendingFor=r=>!isMuse(r)&&r[2]===rentalName?pending:[];
- // Performance figures are worked out by formulas on the Performance tab. The page still works if that tab can't be read.
- let stats=[],statsDays='';
- if(!post)try{const p=await read("'Performance'!A1:N60");statsDays=String(p[0]?.[1]||'');stats=p.slice(3).filter(r=>r[13]).map(r=>({key:r[13],task:r[0]||'',agent:r[1]||'',runs:r[2]||'0',success:r[3]||'0',partial:r[4]||'0',failed:r[5]||'0',rate:r[6]||'',typical:r[7]||'',longest:r[8]||'',results:r[9]||'0',unit:r[10]||'',each:r[11]||'',last:r[12]||''}));}catch{}
- if(!post)return reply(200,{stats,statsDays,tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',about:String(r[9]||''),lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
+ // One entry per finished run in the period set in Performance B1, from that tab's workings (columns Q to W). The page still works if it can't be read.
+ let runs=[],statsDays='';
+ if(!post)try{const raw='?valueRenderOption=UNFORMATTED_VALUE';const [days,rows]=await Promise.all([read("'Performance'!B1",raw),read("'Performance'!Q4:W",raw)]);statsDays=String(days[0]?.[0]||'');
+ runs=rows.filter(r=>r[0]&&typeof r[1]==='number'&&r[5]===true&&['Success','Partial','Failed'].includes(r[3])).map(r=>{const [task,agent]=String(r[0]).split('|');return {task,agent,started:r[1],minutes:typeof r[2]==='number'&&r[2]>=0?r[2]:null,outcome:r[3],results:Number(r[4])||0,unit:String(r[6]||'')};});}catch{}
+ if(!post)return reply(200,{runs,statsDays,tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',about:String(r[9]||''),lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
  let input;try{input=JSON.parse(event.body||'{}')}catch{return reply(400,{error:'Invalid request'})}
  if(typeof input.id!=='string'||typeof input.snapshot!=='string')return reply(400,{error:'Missing task ID or snapshot'});
  const matches=values.map((r,i)=>({r,i})).filter(x=>x.i>0&&x.r[0]===input.id);
