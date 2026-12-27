@@ -43,6 +43,15 @@ At Stan's request.
 2. **Task Status tab:** tasks 2, 21 and 24 now have collapsed row groups, as task 20 already did.
 5. **Naming:** the page recognises a run by "instance N" or "sweep A" in Task Status column C. Keep that wording for new runs.
 
+#### Task 3 is now Job enrichment; tasks 1 and 2 changed (27 December)
+
+At Stan's request. Claude first; ChatGPT and Muse are to follow.
+
+1. **Task 3:** Vacancy ownership became Job enrichment (Claude, still paused). It fills gaps and contact details in CONTACTS 50 and never contacts anyone. Its official name and Task Specifications column K stay the same, because the scheduled task matches on them.
+2. **Task 2:** takes everything the advert itself shows, now including email, phone, LinkedIn, IR35 and days in the office.
+3. **Task 1:** new sources first, then Gmail alerts, the hourly RSS file (repo `papaya-bubblegum-5fa975`, branch `feeds-data`) and 40 known websites in turn.
+4. **Dashboard page:** each task shows its Claude short name, so task 2 now reads "Job collection".
+
 ### 2026-12-26
 
 #### Light grey and dark grey explained; opening a Muse report marks it as read
