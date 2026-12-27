@@ -45,13 +45,13 @@ exports.handler=async(event)=>{
  const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheet)+'/values/';
  const auth={Authorization:'Bearer '+access_token};
  async function read(range){const res=await fetch(base+encodeURIComponent(range),{headers:auth});if(!res.ok)throw Error('Sheets read failed ('+res.status+')');return (await res.json()).values||[];}
- const values=await read("'Task Status'!A:I");
+ const values=await read("'Task Status'!A:J");
  if(!headers.every((x,i)=>values[0]?.[i]===x))return reply(502,{error:'Unexpected sheet headers'});
  const specs=await read("'Task Specifications'!A1:B16");
  const rentalName=specs.find(r=>r[0]==='Task')?.[1];
  const pending=split(specs.find(r=>r[0]==='Pending message IDs')?.[1]);
  const pendingFor=r=>!isMuse(r)&&r[2]===rentalName?pending:[];
- if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
+ if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',about:String(r[9]||''),lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
  let input;try{input=JSON.parse(event.body||'{}')}catch{return reply(400,{error:'Invalid request'})}
  if(typeof input.id!=='string'||typeof input.snapshot!=='string')return reply(400,{error:'Missing task ID or snapshot'});
  const matches=values.map((r,i)=>({r,i})).filter(x=>x.i>0&&x.r[0]===input.id);

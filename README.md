@@ -37,9 +37,11 @@ At Stan's request, so that the job search can be stepped up to every 5 minutes.
 
 At Stan's request.
 
-1. **Dashboard page:** a task with several runs shows one dot and a count of how many are on and paused. Tap the task's name on the left to see every run on its own line; tap it again to close. Dots only ever open logs. The top dot is the run that most needs attention.
+1. **Dashboard page:** a task with several runs shows one dot and a count of how many are on and paused. Tap the task's name on the left to see every run on its own line; tap it again to close. Dots only ever open logs. While the list is closed, the top dot is the run that most needs attention.
+   Each task also has a small picture; its background shows the family (plum events, teal jobs, ochre homes, slate the rest), not a status. The "i" in a circle beside each task opens a plain English explanation: what it looks at and which fields it fills in.
+4. **New column:** Task Status column J, "What it does", holds that plain description, in the task's Claude row (the first run for tasks with several). Update it whenever a task's instructions change.
 2. **Task Status tab:** tasks 2, 21 and 24 now have collapsed row groups, as task 20 already did.
-3. **Naming:** the page recognises a run by "instance N" or "sweep A" in Task Status column C. Keep that wording for new runs.
+5. **Naming:** the page recognises a run by "instance N" or "sweep A" in Task Status column C. Keep that wording for new runs.
 
 ### 2026-12-26
 
