@@ -23,6 +23,15 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-27
 
+#### One readable report per run; the layout is the rule for every new task
+
+At Stan's request: diamonds were scattered through single runs, because each task was told to put them around every message it posted.
+
+- **Layout, in this order:** a row of diamonds; the run's date and time and the task's name; a summary with stats, including successes; what matters, most important first; reference details; a row of diamonds. Those are the only two rows of diamonds in a run.
+- **Claude tasks, existing and new:** Claude G-03 on the Agent Monitor Logic tab now sets this layout and overrides older diamond wording in prompts and Task Specifications. A run posts one message, its report. The timestamped log goes in the chat's tool steps, not in messages. Claude G-02 was reworded to match.
+- **New tasks on any agent:** AM-09 now says every newly scheduled task uses this layout.
+- **Not changed:** existing ChatGPT and Muse tasks, and reports already posted.
+
 #### Follow-up recommendations is now Next task suggestions
 
 At Stan's request: task 11 has a new name only. Its ID (`Claude_66321e730b2f481189cf1fe2e867412c`), schedule and instructions are unchanged. Renamed in Task Status columns B and C (Claude and ChatGPT), Task Specifications column K and both Claude scheduled tasks. Older notes, and the instructions themselves, still say Follow-up recommendations.
