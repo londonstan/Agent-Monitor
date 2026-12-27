@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-27
 
+#### Claude task 1 (London events): opens every event-related email from the last 24 hours
+
+At Stan's request. Each run now searches the last 24 hours of email instead of 2 days, and opens every email from a venue, theatre, gallery, listings site or London newsletter, not only those whose preview looks like event news. The report names the senders opened and says why others were skipped. Changed in Claude's Task Specifications row only; ChatGPT and Muse are unchanged.
+
 #### Common rule AM-31 changed: summary stats go in a small table
 
 At Stan's request. In every task's report, the summary is now one plain sentence, then a two-column table of stats, one per row. Muse, and anywhere tables do not show, puts one stat per line. The rest of the layout is unchanged.
