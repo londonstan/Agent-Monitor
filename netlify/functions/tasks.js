@@ -51,7 +51,10 @@ exports.handler=async(event)=>{
  const rentalName=specs.find(r=>r[0]==='Task')?.[1];
  const pending=split(specs.find(r=>r[0]==='Pending message IDs')?.[1]);
  const pendingFor=r=>!isMuse(r)&&r[2]===rentalName?pending:[];
- if(!post)return reply(200,{tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',about:String(r[9]||''),lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
+ // Performance figures are worked out by formulas on the Performance tab. The page still works if that tab can't be read.
+ let stats=[],statsDays='';
+ if(!post)try{const p=await read("'Performance'!A1:N60");statsDays=String(p[0]?.[1]||'');stats=p.slice(3).filter(r=>r[13]).map(r=>({key:r[13],task:r[0]||'',agent:r[1]||'',runs:r[2]||'0',success:r[3]||'0',partial:r[4]||'0',failed:r[5]||'0',rate:r[6]||'',typical:r[7]||'',longest:r[8]||'',results:r[9]||'0',unit:r[10]||'',each:r[11]||'',last:r[12]||''}));}catch{}
+ if(!post)return reply(200,{stats,statsDays,tasks:values.slice(1).filter(r=>r[0]&&r[2]).map(r=>({id:r[0],shortName:r[1]||'',name:r[2],url:r[3]||'',status:r[4]||'Unknown',about:String(r[9]||''),lastInvestigated:r[5]||'',snapshot:snapshot(r,pendingFor(r)),...(isMuse(r)?{lastOutput:String(r[7]||''),lastOutputAt:String(r[8]||''),idUnique:values.slice(1).filter(x=>x[0]===r[0]).length===1}:{} )}))});
  let input;try{input=JSON.parse(event.body||'{}')}catch{return reply(400,{error:'Invalid request'})}
  if(typeof input.id!=='string'||typeof input.snapshot!=='string')return reply(400,{error:'Missing task ID or snapshot'});
  const matches=values.map((r,i)=>({r,i})).filter(x=>x.i>0&&x.r[0]===input.id);
