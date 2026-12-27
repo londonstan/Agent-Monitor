@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-27
 
+#### Common rule AM-31 changed: rows of diamonds are now 16 wide
+
+At Stan's request: 16 diamonds instead of 10, to fill the width of an iPhone 17 screen. 16 is an estimate until Stan confirms that it fits at the text size on that phone. To change it, change AM-31 only.
+
 #### Claude task 1 (London events): opens every event-related email from the last 24 hours
 
 At Stan's request. Each run now searches the last 24 hours of email instead of 2 days, and opens every email from a venue, theatre, gallery, listings site or London newsletter, not only those whose preview looks like event news. The report names the senders opened and says why others were skipped. Changed in Claude's Task Specifications row only; ChatGPT and Muse are unchanged.
