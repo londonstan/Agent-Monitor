@@ -58,6 +58,7 @@ At Stan's request. Claude first; ChatGPT and Muse are to follow.
 10. **LinkedIn job search:** the paused UK ITSM & Service Architecture Contracts task became LinkedIn job search. It uses Stan's own Chrome, so his laptop must be on. Its log is the new CONTACTS 50 tab LinkedIn Run Log.
 11. **Numbers after that change (these replace point 5):** 1 London events, 2 Job collection, 3 LinkedIn job search, 4 Job preparation, 5 Job enrichment, 6 Email job alerts search, 25 Direct job board scan.
 12. **Task 7** is now Follow-up recommendations: it reads the tracker, Gmail and calendar and recommends what to follow up. It sends and changes nothing.
+13. **Laptop icon:** a task whose short name ends "– LAPTOP MUST BE ON" shows a yellow laptop on the page instead of those words. Keep the words in Task Status column B, because the page reads them.
 4. **Dashboard page:** each task shows its Claude short name, so task 2 now reads "Job collection".
 
 ### 2026-12-26
