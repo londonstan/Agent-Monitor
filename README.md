@@ -19,6 +19,13 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 6. **AM-26, structure changes.** Log every change to the structure of Stan's files, both on the Agent Monitor Logic tab and in this README.
 7. **AM-29, reading does not need a prompt.** No agent stops to ask Stan before reading something a task needs. Rules on writing, sending, publishing and deleting are unchanged.
 
+## Next version
+
+Saved for later on 27 December 2026. Nothing here has been changed yet; confirm each with Stan before starting it.
+
+- Rename "Next task suggestions" to "Next job task suggestions".
+- Job preparation: cut the backup runs, which mostly find nothing waiting. Proposed: the :32 task at 09:32, 13:32 and 17:32, and the :02 task at 19:02 only. Keep both tasks switched on, because the job search tasks start them when they log a job.
+
 ## Change log
 
 ### 2026-12-27
