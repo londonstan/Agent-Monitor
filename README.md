@@ -23,6 +23,12 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-27
 
+#### Claude tasks 3, 4 and 5 switched on; new Claude Prompts tab
+
+- Switched on at Stan's request, weekdays, London time, first runs 28 December: 3 Email job alerts search (hourly :12, 07-18), 4 Job sites long search (first half 07:10 and 13:10, second half 07:40 and 13:40), 5 LinkedIn job search (hourly :22, 08-18, Stan's computer and Chrome). Status is Grey until the first run.
+- New sheet tab `Claude Prompts`: one row per current Claude scheduled task, with schedule, permanent ID, full prompt (live copy of Task Specifications column L) and extra launch rules. Prompts for tasks 22 and 23 added to Task Specifications.
+- AM-27: ChatGPT and Muse never edit Claude's cells.
+
 #### Claude task 2 (Job Collection): 12 scheduled tasks, 11 paused
 
 At Stan's request, so that the job search can be stepped up to every 5 minutes.
