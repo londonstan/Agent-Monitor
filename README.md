@@ -47,10 +47,13 @@ At Stan's request.
 
 At Stan's request. Claude first; ChatGPT and Muse are to follow.
 
-1. **Job enrichment:** Vacancy ownership became Job enrichment (Claude, still paused). It fills gaps and contact details in CONTACTS 50 and never contacts anyone. Its official name and Task Specifications column K stay the same, because the scheduled task matches on them.
+1. **Job enrichment:** Vacancy ownership became Job enrichment (Claude). It fills gaps and contact details in CONTACTS 50 and never contacts anyone. Its ID is unchanged.
 2. **Task 2:** takes everything the advert itself shows, now including email, phone, LinkedIn, IR35 and days in the office. It also works through Stan's own list of about 135 job boards, agencies and company sites in turn (CONTACTS 50, tab Job Boards and Alerts), 12 an hour, and records progress in that tab's new columns "Last searched (Claude)" and "Claude result".
 3. **Task 1:** new sources first, then Gmail alerts, the hourly RSS file (repo `papaya-bubblegum-5fa975`, branch `feeds-data`) and 40 known websites in turn.
-5. **Numbers:** Job preparation is now 3 (runs 3.1 and 3.2, was 4.5), Job enrichment and Vacancy ownership are 4 (were 3) and the paused Direct job board scan is 25 (was 4). Only the short names in Task Status column B changed. Official names, IDs, Task Specifications column K and the T4.5 markers and logs stay the same, because tasks match on them.
+5. **Numbers:** Job preparation is now 3 (runs 3.1 and 3.2, was 4.5), Job enrichment and Vacancy ownership are 4 (were 3) and the paused Direct job board scan is 25 (was 4).
+6. **IDs are permanent, names are only labels:** every task has an ID that never changes, and tasks find their instructions, their rows and each other by ID alone (Agent Monitor Logic, Claude G-06). Names and numbers can change at any time. Column C must still contain [Claude], [chatGPT] or [Muse], and "instance N" or "sweep A" for runs, because the page reads those.
+7. **Job enrichment is on:** weekdays at 12:07 and 19:07.
+8. **CONTACTS 50 marker:** new jobs waiting for Job preparation now say "[prep] to prepare" (was "[prep] T4.5 to prepare").
 4. **Dashboard page:** each task shows its Claude short name, so task 2 now reads "Job collection".
 
 ### 2026-12-26
