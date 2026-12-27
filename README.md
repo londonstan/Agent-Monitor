@@ -54,6 +54,7 @@ At Stan's request. Claude first; ChatGPT and Muse are to follow.
 6. **IDs are permanent, names are only labels:** every task has an ID that never changes, and tasks find their instructions, their rows and each other by ID alone (Agent Monitor Logic, Claude G-06). Names and numbers can change at any time. Column C must still contain [Claude], [chatGPT] or [Muse], and "instance N" or "sweep A" for runs, because the page reads those.
 7. **Job enrichment is on:** weekdays at 12:07 and 19:07.
 8. **CONTACTS 50 marker:** new jobs waiting for Job preparation now say "[prep] to prepare" (was "[prep] T4.5 to prepare").
+9. **Email job alerts:** Job collection searches the web only. Task 5, now Email job alerts search, is the only Claude task that reads job alert emails. It adds jobs to CONTACTS 50 and keeps its own log there, in the new tab T5 Run Log.
 4. **Dashboard page:** each task shows its Claude short name, so task 2 now reads "Job collection".
 
 ### 2026-12-26
