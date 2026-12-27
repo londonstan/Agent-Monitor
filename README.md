@@ -23,6 +23,13 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-27
 
+#### Next task suggestions moved above Dog walking; plus sign for tasks with several runs
+
+At Stan's request. Display order only: no ID, schedule or instruction changed.
+
+- **New numbers:** Next task suggestions is now 10 and Dog walking 11, in Task Status column B for all agents. Muse's retired Recruiter email follow-ups shares the Next task suggestions row, so it is 10 too. The pictures in `index.html`, looked up by number, were swapped to match.
+- **`index.html`:** a task with several runs shows a small + after its name (− when open), instead of an arrow before its number. The refresh button is now a circular arrow instead of the word.
+
 #### New common rule AM-32: write Running first; the dashboard refreshes itself
 
 At Stan's request: he wants to see that a task is moving as soon as it starts. Runs read all the rules before writing Running, which took 28 seconds in one run.
@@ -54,7 +61,7 @@ At Stan's request: task 11 has a new name only. Its ID (`Claude_66321e730b2f4811
 At Stan's request, so that the two tasks that find contacts sit together. Display order only: it is still paused, and no schedule, ID or instruction changed.
 
 - **New numbers:** LinkedIn maybe sweep 24 is now 9 (runs 9.1 to 9.4). Everything that was 9 to 23 moved up by one.
-- **Current order (replaces the numbers in point 19 below):** 1 London events, 2 Job collection, 3 Email job alerts search, 4 Job sites long search, 5 LinkedIn job search, 6 Job preparation, 7 Call prep cards, 8 Job connecting, 9 LinkedIn maybe sweep, 10 Dog walking, 11 Next task suggestions, 12 Rental replies, 13 Rental search, 14 and 15 the Rental Replies copies, 16 Rental Reply Watch, 17 London Rental Bargains, 18 Check weekend accommodation, 21 Flat search, 22 Viewer sync, 23 LinkedIn Christmas cards, 24 Send CV human scan, 100 Stats snapshot.
+- **Current order (replaces the numbers in point 19 below):** 1 London events, 2 Job collection, 3 Email job alerts search, 4 Job sites long search, 5 LinkedIn job search, 6 Job preparation, 7 Call prep cards, 8 Job connecting, 9 LinkedIn maybe sweep, 10 Next task suggestions, 11 Dog walking, 12 Rental replies, 13 Rental search, 14 and 15 the Rental Replies copies, 16 Rental Reply Watch, 17 London Rental Bargains, 18 Check weekend accommodation, 21 Flat search, 22 Viewer sync, 23 LinkedIn Christmas cards, 24 Send CV human scan, 100 Stats snapshot.
 - **Where:** Task Status column B, for all agents, and the pictures in `index.html`, which are looked up by number. Numbers in column C, in Task Specifications column K and in scheduled task names were left alone, so they may show older numbers. Match by ID only (Claude G-06).
 
 #### Claude tasks 3, 4 and 5 switched on; new Claude Prompts tab
