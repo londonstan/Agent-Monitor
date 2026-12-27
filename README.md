@@ -21,6 +21,26 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ## Change log
 
+### 2026-12-27
+
+#### Claude task 2 (Job Collection): 12 scheduled tasks, 11 paused
+
+At Stan's request, so that the job search can be stepped up to every 5 minutes.
+
+1. **On:** 2.1 (`trig_01WirkXodYdnCcczdBiCwot2`, :07).
+2. **Paused:** 2.2 (`trig_01QajapkCm1kNscVBgJYAMjt`, moved from :36 to :37) and the ten new ones: 2.3 :22, 2.4 :52, 2.5 :12, 2.6 :42, 2.7 :27, 2.8 :57, 2.9 :17, 2.10 :47, 2.11 :32, 2.12 :02. Their IDs are in Task Status column A.
+3. **Order:** switch them on in number order to keep the gaps even. 2.1 and 2.2 give every 30 minutes, 2.1 to 2.4 every 15, all 12 every 5.
+4. **Instructions:** all 12 share the one Task Specifications entry and the lock in `T2 Run Log`.
+5. **Rows:** ten rows added under 2.2 on Task Status, so later rows moved down 10. Match rows by ID, never by row number.
+
+#### Repeated tasks collapse
+
+At Stan's request.
+
+1. **Dashboard page:** a task with several runs shows one dot and a count of how many are on and paused. Tap the count to see every run. The dot is the run that most needs attention.
+2. **Task Status tab:** tasks 2, 21 and 24 now have collapsed row groups, as task 20 already did.
+3. **Naming:** the page recognises a run by "instance N" or "sweep A" in Task Status column C. Keep that wording for new runs.
+
 ### 2026-12-26
 
 #### Light grey and dark grey explained; opening a Muse report marks it as read
