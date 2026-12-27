@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-27
 
+#### The page shown while a task's chat opens is now dark
+
+At Stan's request: it was white, and the flash hurt Stan's eyes. Tapping a circle still marks the result as checked, then opens the chat. Changed in `index.html` only.
+
 #### Common rule AM-31 changed: rows of diamonds are now 16 wide
 
 At Stan's request: 16 diamonds instead of 10, to fill the width of an iPhone 17 screen. 16 is an estimate until Stan confirms that it fits at the text size on that phone. To change it, change AM-31 only.
