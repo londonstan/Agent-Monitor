@@ -23,6 +23,15 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-27
 
+#### New common rule AM-32: write Running first; the dashboard refreshes itself
+
+At Stan's request: he wants to see that a task is moving as soon as it starts. Runs read all the rules before writing Running, which took 28 seconds in one run.
+
+- **AM-32 (Agent Monitor Logic tab):** the first action of every run, on every platform, is to write Running in column E of its own Task Status row. AM-09 and AM-11 now point to it, and Claude G-01 was reworded to match.
+- **Prompts:** the 11 switched-on Claude cloud tasks now have that step as their first paragraph.
+- **Not changed yet:** paused tasks (add the step before switching one on, as AM-32 says), LinkedIn job search (its prompt can only be edited on Stan's computer), and ChatGPT and Muse prompts.
+- **`index.html`:** the page fetches the colours again every 30 seconds while it is on screen. It waits while a pop-up is open or a click is being saved, and does not do it on a link that opens a Muse report.
+
 #### New common rule AM-31: report layout for every task on every platform
 
 At Stan's request: diamonds were scattered through single runs, because each task was told to put them around every message it posted.
