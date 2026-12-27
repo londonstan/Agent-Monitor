@@ -23,6 +23,14 @@ A dashboard of Stan's scheduled agent tasks across Claude, ChatGPT and Muse. Net
 
 ### 2026-12-27
 
+#### LinkedIn maybe sweep moved to number 9, after Job connecting
+
+At Stan's request, so that the two tasks that find contacts sit together. Display order only: it is still paused, and no schedule, ID or instruction changed.
+
+- **New numbers:** LinkedIn maybe sweep 24 is now 9 (runs 9.1 to 9.4). Everything that was 9 to 23 moved up by one.
+- **Current order (replaces the numbers in point 19 below):** 1 London events, 2 Job collection, 3 Email job alerts search, 4 Job sites long search, 5 LinkedIn job search, 6 Job preparation, 7 Call prep cards, 8 Job connecting, 9 LinkedIn maybe sweep, 10 Dog walking, 11 Follow-up recommendations, 12 Rental replies, 13 Rental search, 14 and 15 the Rental Replies copies, 16 Rental Reply Watch, 17 London Rental Bargains, 18 Check weekend accommodation, 21 Flat search, 22 Viewer sync, 23 LinkedIn Christmas cards, 24 Send CV human scan, 100 Stats snapshot.
+- **Where:** Task Status column B, for all agents, and the pictures in `index.html`, which are looked up by number. Numbers in column C, in Task Specifications column K and in scheduled task names were left alone, so they may show older numbers. Match by ID only (Claude G-06).
+
 #### Claude tasks 3, 4 and 5 switched on; new Claude Prompts tab
 
 - Switched on at Stan's request, weekdays, London time, first runs 28 December: 3 Email job alerts search (hourly :12, 07-18), 4 Job sites long search (first half 07:10 and 13:10, second half 07:40 and 13:40), 5 LinkedIn job search (hourly :22, 08-18, Stan's computer and Chrome). Status is Grey until the first run; the page shows a light grey task with no chat link as "Not run yet" instead of "Checked".
