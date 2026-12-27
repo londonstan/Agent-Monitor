@@ -32,7 +32,9 @@ At Stan's request: diamonds were scattered through single runs, because each tas
 - **Muse:** the same layout, written as plain text in Task Status column H, which the page shows in the pop-up.
 - **How tasks find it:** AM-11, which task instructions point to, now sends them to AM-30 and AM-31. AM-09 says new tasks must be told to read all three.
 - **Claude only:** Claude G-03 now says a run posts one message, its report, and keeps the timestamped log in the chat's tool steps. Claude G-02 was reworded to match.
-- **Not changed:** Task Specifications and task prompts, which still hold the old diamond wording (AM-31 overrides it), and reports already posted.
+- **Old wording replaced (18:32):** the Claude rows in Task Specifications and 31 Claude scheduled task prompts now point to AM-31 instead of asking for diamonds around every posted response. Paused tasks stay paused.
+- **Titles:** the shared AM- rules now say COMMON RULE. AM-03, AM-12, AM-17, AM-18 and AM-19 are for one agent only, so they do not.
+- **Not changed:** 13 prompts tied to Stan's computer, which can only be edited there (AM-31 overrides them); 7 old replaced copies that are switched off; ChatGPT and Muse rows in Task Specifications; reports already posted.
 
 #### Follow-up recommendations is now Next task suggestions
 
