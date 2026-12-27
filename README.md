@@ -37,7 +37,7 @@ At Stan's request, so that the job search can be stepped up to every 5 minutes.
 
 At Stan's request.
 
-1. **Dashboard page:** a task with several runs shows one dot and a count of how many are on and paused. Tap the count to see every run. The dot is the run that most needs attention.
+1. **Dashboard page:** a task with several runs shows one dot and a count of how many are on and paused. Tap the task's name on the left to see every run on its own line; tap it again to close. Dots only ever open logs. The top dot is the run that most needs attention.
 2. **Task Status tab:** tasks 2, 21 and 24 now have collapsed row groups, as task 20 already did.
 3. **Naming:** the page recognises a run by "instance N" or "sweep A" in Task Status column C. Keep that wording for new runs.
 
