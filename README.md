@@ -59,6 +59,8 @@ At Stan's request. Claude first; ChatGPT and Muse are to follow.
 11. **Numbers after that change (these replace point 5):** 1 London events, 2 Job collection, 3 LinkedIn job search, 4 Job preparation, 5 Job enrichment, 6 Email job alerts search, 25 Direct job board scan.
 12. **Task 7** is now Follow-up recommendations: it reads the tracker, Gmail and calendar and recommends what to follow up. It sends and changes nothing.
 13. **Laptop icon:** a task whose short name ends "– LAPTOP MUST BE ON" shows a yellow laptop on the page instead of those words. Keep the words in Task Status column B, because the page reads them.
+14. **Job sites search** is a separate task at number 4 (was Direct job board scan). It searches every site on CONTACTS 50 tab Job Boards and Alerts each round, in two halves, and logs to the new tab Job Sites Run Log. Job collection no longer does this.
+15. **Numbers after that change (these replace points 5 and 11):** 1 London events, 2 Job collection, 3 LinkedIn job search, 4 Job sites search, 5 Job preparation, 6 Job enrichment, 7 Email job alerts search, 8 Follow-up recommendations, 9 Rental replies, 10 Rental search, 11 and 12 the Rental Replies copies, 13 Rental Reply Watch, 14 London Rental Bargains, 15 Check weekend accommodation.
 4. **Dashboard page:** each task shows its Claude short name, so task 2 now reads "Job collection".
 
 ### 2026-12-26
