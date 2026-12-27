@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-27
 
+#### Common rule AM-31 changed: summary stats go in a small table
+
+At Stan's request. In every task's report, the summary is now one plain sentence, then a two-column table of stats, one per row. Muse, and anywhere tables do not show, puts one stat per line. The rest of the layout is unchanged.
+
 #### Next task suggestions moved above Dog walking; plus sign for tasks with several runs
 
 At Stan's request. Display order only: no ID, schedule or instruction changed.
