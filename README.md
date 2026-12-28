@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Job sites long search works in batches
+
+At Stan's request: no site has priority, and every site should come round within 48 hours. Each cloud run (task 4) takes the 60 Cloud sites searched longest ago; each browser run (task 5) takes the 20 Browser sites searched longest ago. First and second halves are gone. Task 5 runs every two hours on weekdays, 08:47 to 18:47; task 4 keeps its four times. 250 sites from Prospective Job Sites were added to Job Boards and Alerts as Untested, a new "Search method" value that neither task searches.
+
 #### New tab "Prospective Job Sites" in CONTACTS 50
 
 At Stan's request: 608 company email domains from his archived job folders (1,275 of 1,936 folders read), 259 with a jobs page found by web search but not opened. All are Prospective. No task searches them, and none goes into Job Boards and Alerts until Stan says so.
