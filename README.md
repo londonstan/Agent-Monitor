@@ -36,6 +36,10 @@ At Stan's request. When a repeated task is opened, runs with the same number and
 
 This works for Muse too. A run is now recognised by its short name in Task Status column B (a number such as 2.1, then "run :02"), whichever agent it belongs to, so a new Muse row with the same short name lands on the same line. The official name no longer has to say "instance".
 
+#### Job sites long search: jobs pages, not single adverts
+
+At Stan's request. Cloud runs 4.1 to 4.4 now open the page where each site posts all its jobs (Board link in Job Boards and Alerts), instead of web-searching for adverts. Reports for tasks 4 and 5 start with how many jobs pages opened and which would not, then only the jobs added.
+
 #### Job sites long search: four cloud runs and four browser runs, every hour, every day
 
 At Stan's request.
