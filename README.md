@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### One-platform rules are now called Claude only, ChatGPT only and Muse only
+
+At Stan's request. These names replace Claude G-, ChatGPT G- and Muse G- on the Agent Monitor Logic tab, with the same numbers and the same rules. Saved prompts and older entries below still say G-; rule AM-01 explains it.
+
 #### Rule titles: Claude G-, ChatGPT G- and Muse G- for one-platform rules
 
 At Stan's request. A rule with no platform name applies to every platform, so COMMON RULE is gone from the titles on the Agent Monitor Logic tab. AM-03, AM-17, AM-18 and AM-19 are now ChatGPT G-01 to G-04, and the AM-12 rows are Claude G-08 to G-13. Old numbers stay in the titles, because saved prompts still use them.
