@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Task 2 is now called Main job boards
+
+At Stan's request. It was Job collection. Only the short name in Task Status column B, the info text and the Claude Prompts tab changed; IDs, official names and scheduled task names still say Job Collection.
+
 #### Job tasks kept together: Christmas cards is 12, Send CV human scan is 13
 
 At Stan's request. Old 24 (LinkedIn Christmas cards) is now 12 and old 25 (Send CV human scan) is now 13, straight after 11 (Next task suggestions). Old 12 to 23 moved down two, to 14 to 25; 26 and 27 are unchanged. **Where:** Task Status column B, for all agents, and the pictures in `index.html`. IDs, column C, Task Specifications and scheduled task names were left alone: match by ID.
