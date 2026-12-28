@@ -30,6 +30,14 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Jobs with SC or DV in the title are never logged
+
+At Stan's request. Added to Step 2 of Job Collection in Task Specifications, which tasks 2 to 6 use, and to Spreadsheet Logic rule 09 in CONTACTS 50.
+
+#### Job tracker: new columns Found by and Found by ID
+
+At Stan's request. They name the scheduled task that found each job, plus its permanent ID in case tasks are renamed. Jobs with no record of who found them are left blank.
+
 #### Task 6 is now called LI jobs
 
 At Stan's request. It was LinkedIn job search. Only the short name in Task Status column B and the Claude Prompts tab changed.
