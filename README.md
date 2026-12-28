@@ -30,6 +30,7 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+- **New on-demand task (28 December, Stan):** 8.2 [Claude] LinkedIn buttons on the job cards, trig_01ESF1XTUHgbiozMfShf8F83. No schedule: it runs only when Stan presses a LinkedIn button on a job card. Sends one message or one connection note to Maybe 1-4 or the owner, then logs the result in the CONTACTS 50 Change Log. Replaces the page's use of trig_01LkzSDNUvGzKBQFpYgA23ag, which is still switched on but no longer used by the page. Not yet proved on a real send.
 - **Own-site adverts are permanent (28 December, Stan):** a job on the company's or agency's own website is now set to permanent, the same as LinkedIn jobs, unless it shows a sign of being a contract: it says contract, interim or fixed term, gives a day or hourly rate, or mentions IR35, umbrella or a limited company. Task Specifications column L, rows 39 (Job Collection), 48 (LinkedIn Job Search) and 61 (Job Preparation).
 - **Best-guess email addresses (28 December, Stan):** Job preparation, Job connecting (Claude and Muse copies) and the LinkedIn maybe contacts sweep now always put in a best guess when no address is published: the company's known pattern, or firstname.lastname@ its own domain. Every guess ends "(INFERRED)". Task Specifications column L, rows 25, 40, 60 and 61.
 #### Dashboard: Muse pop-up has Mark as unread and Copy
