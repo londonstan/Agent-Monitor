@@ -30,6 +30,13 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Task 4 tests the Untested sites and runs hourly; STOXX 600 added
+
+At Stan's request, so that every site is covered within 48 hours.
+
+- **Task 4 (Job sites long search - cloud):** also takes Untested rows that have a link, and sets "Search method" to Cloud if they work or Browser if they don't. Runs hourly at :10, 07:10 to 18:10 on weekdays, plus 07:40 and 13:40.
+- **CONTACTS 50, Job Boards and Alerts:** 450 STOXX Europe 600 companies added as Untested; jobs pages added for 98 Ban the Box employers; four closed employers marked Dead.
+
 #### Job Boards and Alerts: big lists added, cloud test written in, new "Ban the Box" column
 
 At Stan's request, on CONTACTS 50, tab Job Boards and Alerts.
