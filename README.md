@@ -30,6 +30,15 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Job Boards and Alerts: big lists added, cloud test written in, new "Ban the Box" column
+
+At Stan's request, on CONTACTS 50, tab Job Boards and Alerts.
+
+- **Added as Untested:** 243 FTSE 350 companies, 490 S&P 500 companies and 191 Ban the Box employers that were not already there.
+- **Cloud test (28 December):** sites whose jobs page showed jobs are Cloud; the rest are Browser. Now 180 Cloud and 195 Browser.
+- **New column S, "Ban the Box":** Yes for employers on Business in the Community's June 2026 list. One row (Morson) says Check.
+- **Info buttons for tasks 4 and 5:** they now point to the tab instead of naming every site.
+
 #### Job sites long search works in batches
 
 At Stan's request: no site has priority, and every site should come round within 48 hours. Each cloud run (task 4) takes the 60 Cloud sites searched longest ago; each browser run (task 5) takes the 20 Browser sites searched longest ago. First and second halves are gone. Task 5 runs every two hours on weekdays, 08:47 to 18:47; task 4 keeps its four times. 250 sites from Prospective Job Sites were added to Job Boards and Alerts as Untested, a new "Search method" value that neither task searches.
