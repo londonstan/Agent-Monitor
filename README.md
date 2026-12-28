@@ -28,6 +28,17 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ## Change log
 
+### 2026-12-28
+
+#### Task 100 (Stats snapshot) removed
+
+At Stan's request: he does not want to see it on the dashboard. It only counted flats by status each night at 23:45. An Apps Script in CONTACTS 50 does the job counts, and that is unaffected.
+
+- **Claude (`Claude_1d40c1248d4a4c16b98ee7879cac703a`):** scheduled task deleted; Task Specifications entry and Claude Prompts row removed.
+- **ChatGPT (`Automation_4d89e42b557c819188f764f0e06a8e71`):** its automation was marked Paused and has not been deleted in ChatGPT. It must stay off.
+- **Task Status:** both rows removed. This is an exception to status X (AM-11), because Stan asked not to see the task. There was no Muse row.
+- **Property Tracker:** the Status History tab is kept, but nothing adds to it any more.
+
 ### 2026-12-27
 
 #### The page shown while a task's chat opens is now dark
@@ -84,7 +95,7 @@ At Stan's request: task 11 has a new name only. Its ID (`Claude_66321e730b2f4811
 At Stan's request, so that the two tasks that find contacts sit together. Display order only: it is still paused, and no schedule, ID or instruction changed.
 
 - **New numbers:** LinkedIn maybe sweep 24 is now 9 (runs 9.1 to 9.4). Everything that was 9 to 23 moved up by one.
-- **Current order (replaces the numbers in point 19 below):** 1 London events, 2 Job collection, 3 Email job alerts search, 4 Job sites long search, 5 LinkedIn job search, 6 Job preparation, 7 Call prep cards, 8 Job connecting, 9 LinkedIn maybe sweep, 10 Next task suggestions, 11 Dog walking, 12 Rental replies, 13 Rental search, 14 and 15 the Rental Replies copies, 16 Rental Reply Watch, 17 London Rental Bargains, 18 Check weekend accommodation, 21 Flat search, 22 Viewer sync, 23 LinkedIn Christmas cards, 24 Send CV human scan, 100 Stats snapshot.
+- **Current order (replaces the numbers in point 19 below):** 1 London events, 2 Job collection, 3 Email job alerts search, 4 Job sites long search, 5 LinkedIn job search, 6 Job preparation, 7 Call prep cards, 8 Job connecting, 9 LinkedIn maybe sweep, 10 Next task suggestions, 11 Dog walking, 12 Rental replies, 13 Rental search, 14 and 15 the Rental Replies copies, 16 Rental Reply Watch, 17 London Rental Bargains, 18 Check weekend accommodation, 21 Flat search, 22 Viewer sync, 23 LinkedIn Christmas cards, 24 Send CV human scan. (100 Stats snapshot was removed on 28 December.)
 - **Where:** Task Status column B, for all agents, and the pictures in `index.html`, which are looked up by number. Numbers in column C, in Task Specifications column K and in scheduled task names were left alone, so they may show older numbers. Match by ID only (Claude G-06).
 
 #### Claude tasks 3, 4 and 5 switched on; new Claude Prompts tab
