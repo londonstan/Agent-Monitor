@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Dots line up, and the text under them is closer
+
+At Stan's request. Every dot keeps the same space under it for up to two lines of text, so dots in a row line up whether they have one line or two. The two lines are now 11px apart. CSS only, in `index.html`.
+
 #### Opened runs: one line per run, agents side by side
 
 At Stan's request. When a repeated task is opened, runs with the same number and time (for example 2.1 · :02) share one line, with each agent in its own column. Before, each agent's run had a line of its own. Changed in `renderTasks` in `index.html`.
