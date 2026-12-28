@@ -34,6 +34,8 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 At Stan's request. When a repeated task is opened, runs with the same number and time (for example 2.1 · :02) share one line, with each agent in its own column. Before, each agent's run had a line of its own. Changed in `renderTasks` in `index.html`.
 
+This works for Muse too. A run is now recognised by its short name in Task Status column B (a number such as 2.1, then "run :02"), whichever agent it belongs to, so a new Muse row with the same short name lands on the same line. The official name no longer has to say "instance".
+
 #### Job sites long search: four cloud runs and four browser runs, every hour, every day
 
 At Stan's request.
