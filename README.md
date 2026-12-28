@@ -30,6 +30,7 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+- **Own-site adverts are permanent (28 December, Stan):** a job on the company's or agency's own website that doesn't expressly say contract is now set to permanent, the same as LinkedIn jobs. Task Specifications column L, rows 39 (Job Collection) and 61 (Job Preparation).
 - **Best-guess email addresses (28 December, Stan):** Job preparation, Job connecting (Claude and Muse copies) and the LinkedIn maybe contacts sweep now always put in a best guess when no address is published: the company's known pattern, or firstname.lastname@ its own domain. Every guess ends "(INFERRED)". Task Specifications column L, rows 25, 40, 60 and 61.
 #### Dashboard: Muse pop-up has Mark as unread and Copy
 
