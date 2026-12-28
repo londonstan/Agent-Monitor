@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Task 4 is now called Careers pages - cloud, and task 5 Careers pages - browser
+
+At Stan's request. They were Job sites long search - cloud and - browser. Only the short names in Task Status column B and the Claude Prompts tab changed; IDs, official names and scheduled task names keep the old names.
+
 #### Task 2 is now called Main job boards, and task 3 Job emails
 
 At Stan's request. They were Job collection and Email job alerts search. Only the short names in Task Status column B, the info text and the Claude Prompts tab changed; IDs, official names and scheduled task names keep the old names.
