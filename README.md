@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Dashboard: Muse pop-up has Mark as unread and Copy
+
+At Stan's request. Opening a Muse report already marks it as read, so the button now says Mark as unread. It puts back the old colour and clears that report from columns F and G of Task Status. The colour comes from the browser that opened the report, otherwise from the task's last finished run on Run History. The new Copy button copies the task name, status, time and report. The link to the Muse app is gone.
+
 #### One-platform rules are now called Claude only, ChatGPT only and Muse only
 
 At Stan's request. These names replace Claude G-, ChatGPT G- and Muse G- on the Agent Monitor Logic tab, with the same numbers and the same rules. Saved prompts and older entries below still say G-; rule AM-01 explains it.
