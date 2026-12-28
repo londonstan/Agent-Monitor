@@ -30,6 +30,7 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+- **Best-guess email addresses (28 December, Stan):** Job preparation, Job connecting (Claude and Muse copies) and the LinkedIn maybe contacts sweep now always put in a best guess when no address is published: the company's known pattern, or firstname.lastname@ its own domain. Every guess ends "(INFERRED)". Task Specifications column L, rows 25, 40, 60 and 61.
 #### Dashboard: Muse pop-up has Mark as unread and Copy
 
 At Stan's request. Opening a Muse report already marks it as read, so the button now says Mark as unread. It puts back the old colour and clears that report from columns F and G of Task Status. The colour comes from the browser that opened the report, otherwise from the task's last finished run on Run History. The new Copy button copies the task name, status, time and report. The link to the Muse app is gone.
