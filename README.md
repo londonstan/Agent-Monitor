@@ -36,6 +36,7 @@ At Stan's request.
 
 - **Cloud, 4.1 to 4.4:** :10, :25, :40 and :55. **Browser, 5.1 to 5.4 (laptop must be on):** :14, :29, :44 and :59. Every hour of every day, weekends included.
 - **Shared instructions:** Task Specifications rows 45 (cloud) and 51 (browser). Each run has its own Task Status row: 4.1 and 5.1 keep their old rows and IDs; the new rows are 132 to 137, IDs `Claude_job_sites_long_search_cloud_2` to `_4` and `Claude_job_sites_long_search_browser_2` to `_4`.
+- **Folding on the dashboard:** repeated runs fold into one line only if the official name (Task Status column C) says "instance" and a number, or "sweep" and a letter (`isRun` in `index.html`), so these eight say instance 1 to 4.
 - **Batches:** up to 20 sites a run, searched longest ago first, leaving out any site searched in the last 24 hours. A cloud run may make 35 web calls (was 100).
 - **CONTACTS 50:** 159 large UK employers added to Job Boards and Alerts as Untested.
 
