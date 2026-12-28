@@ -30,9 +30,9 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
-#### Task 2 is now called Main job boards
+#### Task 2 is now called Main job boards, and task 3 Job emails
 
-At Stan's request. It was Job collection. Only the short name in Task Status column B, the info text and the Claude Prompts tab changed; IDs, official names and scheduled task names still say Job Collection.
+At Stan's request. They were Job collection and Email job alerts search. Only the short names in Task Status column B, the info text and the Claude Prompts tab changed; IDs, official names and scheduled task names keep the old names.
 
 #### Job tasks kept together: Christmas cards is 12, Send CV human scan is 13
 
