@@ -30,6 +30,18 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Job sites long search split in two; LinkedIn maybe sweep switched on
+
+At Stan's request.
+
+- **4. Job sites long search - cloud (`Claude_7a7c6b0dd3ec4a79a8a2bfe31ffd4c22`, ID and times unchanged):** web search only, for the sites marked Cloud.
+- **5. Job sites long search - browser (new, `Claude_job_sites_long_search_browser`, scheduled task `trig_01KcUYziKy7NYVUAvXBtzcgj`):** weekdays 08:47 and 13:47, in Stan's own Chrome, for the 19 sites marked Browser because web search failed on them. Laptop must be on. Claude only.
+- **CONTACTS 50, Job Boards and Alerts:** new columns "Search method" (Cloud, Browser, Other task, Prospective, Dead, Not a site) and "Browser search link". Both tasks choose their sites from "Search method".
+- **New numbers:** everything that was 5 to 26 moved up by one, for all agents.
+- **Current order (replaces all earlier lists):** 1 London events, 2 Job collection, 3 Email job alerts search, 4 Job sites long search - cloud, 5 Job sites long search - browser, 6 LinkedIn job search, 7 Job preparation, 8 Call prep cards, 9 Job connecting, 10 LinkedIn maybe sweep, 11 Next task suggestions, 12 Dog walking, 13 Rental replies, 14 Rental search, 15 and 16 the Rental Replies copies, 17 Rental Reply Watch, 18 London Rental Bargains, 19 Check weekend accommodation, 22 Flat search, 23 Viewer sync, 24 LinkedIn Christmas cards, 25 Send CV human scan.
+- **Where:** Task Status column B, a new row at the bottom of Task Status, a new row on Task Specifications and on Claude Prompts, and the pictures in `index.html`. Numbers in column C, in Task Specifications column K and in most scheduled task names were left alone, so match by ID only (Claude G-06).
+- **LinkedIn maybe sweep (10.1 to 10.4):** all four scheduled tasks switched on, hourly at :07, :22, :37 and :52, every day. It sends nothing.
+
 #### Task 100 (Stats snapshot) removed
 
 At Stan's request: he does not want to see it on the dashboard. It only counted flats by status each night at 23:45. An Apps Script in CONTACTS 50 does the job counts, and that is unaffected.
