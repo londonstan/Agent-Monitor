@@ -30,6 +30,14 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### New Muse-specific rule Muse G-07: no Indeed connector
+
+At Stan's request. Muse has no Indeed connector, so its Main job boards runs were marked Blocked whenever nothing new was found. A missing Indeed connector no longer counts as an error for Muse copies. Rule on the Agent Monitor Logic tab; Muse entries in Task Specifications now point to Muse G-01 to G-07.
+
+#### Job tracker filters cover every column and row
+
+At Stan's request. On the three job tabs in CONTACTS 50 the filter reaches the last column and last row (Spreadsheet Logic rule 70).
+
 #### Jobs with SC or DV in the title are never logged
 
 At Stan's request. Added to Step 2 of Job Collection in Task Specifications, which tasks 2 to 6 use, and to Spreadsheet Logic rule 09 in CONTACTS 50.
