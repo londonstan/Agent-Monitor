@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Archived job folders: rest read, 148 more companies added
+
+At Stan's request, in CONTACTS 50. 1,885 of 1,936 archived job folders now read; the other 51 gave no readable emails. 148 new company domains added to Prospective Job Sites (now 756), 69 with a jobs page found by web search but not opened. Those 69 also went into Job Boards and Alerts as Untested, so task 4 will test them.
+
 #### Task 4 tests the Untested sites and runs hourly; STOXX 600 added
 
 At Stan's request, so that every site is covered within 48 hours.
