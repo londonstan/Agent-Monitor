@@ -30,6 +30,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### New tab "Prospective Job Sites" in CONTACTS 50
+
+At Stan's request: 608 company email domains from his archived job folders (1,275 of 1,936 folders read), 259 with a jobs page found by web search but not opened. All are Prospective. No task searches them, and none goes into Job Boards and Alerts until Stan says so.
+
 #### Job sites long search split in two; LinkedIn maybe sweep switched on
 
 At Stan's request.
