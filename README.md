@@ -30,6 +30,15 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-28
 
+#### Job sites long search: four cloud runs and four browser runs, every hour, every day
+
+At Stan's request.
+
+- **Cloud, 4.1 to 4.4:** :10, :25, :40 and :55. **Browser, 5.1 to 5.4 (laptop must be on):** :14, :29, :44 and :59. Every hour of every day, weekends included.
+- **Shared instructions:** Task Specifications rows 45 (cloud) and 51 (browser). Each run has its own Task Status row: 4.1 and 5.1 keep their old rows and IDs; the new rows are 132 to 137, IDs `Claude_job_sites_long_search_cloud_2` to `_4` and `Claude_job_sites_long_search_browser_2` to `_4`.
+- **Batches:** up to 20 sites a run, searched longest ago first, leaving out any site searched in the last 24 hours. A cloud run may make 35 web calls (was 100).
+- **CONTACTS 50:** 159 large UK employers added to Job Boards and Alerts as Untested.
+
 #### Archived job folders: rest read, 148 more companies added
 
 At Stan's request, in CONTACTS 50. 1,885 of 1,936 archived job folders now read; the other 51 gave no readable emails. 148 new company domains added to Prospective Job Sites (now 756), 69 with a jobs page found by web search but not opened. Those 69 also went into Job Boards and Alerts as Untested, so task 4 will test them.
