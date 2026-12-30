@@ -30,6 +30,8 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ### 2026-12-30
 
+- AM-37: careers cloud task 4 now targets 100 distinct sites, skips inaccessible sites immediately, uses own-log 24-hour cooldown and prioritizes search breadth over exhaustive coverage. Updated four ChatGPT prompts without changing enabled/paused states.
+
 - Added shared AM-33–36 (execution checklist, recoverable checkpoints, evidence-based completion and Main job boards checklist), plus ChatGPT only 05 (batched reads). Archived old prompt definitions and accessible live ChatGPT prompts; no changes to schedules, task IDs, existing status colours or platform limits.
 
 ### 2026-12-28
