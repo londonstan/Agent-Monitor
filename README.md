@@ -28,6 +28,10 @@ Saved for later on 27 December 2026. Nothing here has been changed yet; confirm 
 
 ## Change log
 
+### 2026-12-30
+
+- Added shared AM-33–36 (execution checklist, recoverable checkpoints, evidence-based completion and Main job boards checklist), plus ChatGPT only 05 (batched reads). Archived old prompt definitions and accessible live ChatGPT prompts; no changes to schedules, task IDs, existing status colours or platform limits.
+
 ### 2026-12-28
 
 - **New task (28 December, Stan):** 8.1 [Claude] LinkedIn Connection Statuses, ID Claude_linkedin_connection_statuses, trig_01YSAipmMRTt4pxaEYGTJPBm, hourly at :47, 08 to 19 London, every day. Reads LinkedIn in Stan's Chrome and records accepted requests, only for people believed to be pending: primary contacts and Maybes 1 to 4. Task Specifications row 157 and a new Task Status row.
